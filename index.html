@@ -20,14 +20,19 @@
 <link rel="icon" href="assets/favicon.svg">
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="theme-color" content="#0e0e10">
-<link rel="stylesheet" href="site.css?v=cinema-02">
-<script src="site.js?v=cinema-02" defer></script>
+<script>
+  if ((!location.hash || location.hash === '#top') && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+    document.documentElement.classList.add('opening');
+</script>
+<link rel="stylesheet" href="site.css?v=cinema-flight">
+<script src="site.js?v=cinema-flight" defer></script>
 </head>
 <body id="top">
+<div class="progress" aria-hidden="true"><i></i></div>
 <a class="skip" href="#work">Skip to content</a>
 <header class="mast">
   <div class="wrap mast-in">
-    <h1><a href="#top">Xukun Qin</a></h1>
+    <h1><a href="#top" title="Back to top and replay the intro">Xukun Qin</a></h1>
     <p class="affiliation">Embodied AI<br>Shanghai AI Laboratory</p>
     <button class="menu" type="button" hidden aria-label="Open navigation" aria-controls="primary" aria-expanded="false">
       <img class="icon" src="assets/icons/list.svg" width="16" height="16" alt=""><img class="icon" src="assets/icons/x-lg.svg" width="16" height="16" alt="">
@@ -49,11 +54,21 @@
         <div class="scene" aria-hidden="true">
           <img src="assets/work/freeway.webp" alt="" width="1920" height="804" fetchpriority="high">
         </div>
+        <div class="flight" aria-hidden="true"><canvas class="hero-cv"></canvas></div>
         <div class="wrap stage-in">
+          <button class="motion" type="button" hidden aria-label="Pause camera animation" title="Pause camera animation">
+            <img class="icon" src="assets/icons/pause-fill.svg" width="18" height="18" alt="">
+            <img class="icon" src="assets/icons/play-fill.svg" width="18" height="18" alt="">
+          </button>
           <div class="feature">
-            <p class="kicker">Featured research</p>
-            <h2 id="spatialrt-title">Spatial<span>RT</span></h2>
-            <p class="deck">65,535 worlds on one GPU.</p>
+            <div class="titles">
+              <div class="signature" aria-hidden="true"><span class="ln"><span class="ch" aria-hidden="true" style="--i:0">X</span><span class="ch" aria-hidden="true" style="--i:1">u</span><span class="ch" aria-hidden="true" style="--i:2">k</span><span class="ch" aria-hidden="true" style="--i:3">u</span><span class="ch" aria-hidden="true" style="--i:4">n</span></span> <span class="ln"><em><span class="ch" aria-hidden="true" style="--i:5">Q</span><span class="ch" aria-hidden="true" style="--i:6">i</span><span class="ch" aria-hidden="true" style="--i:7">n</span></em></span></div>
+              <div class="research">
+                <p class="kicker">Featured research</p>
+                <h2 id="spatialrt-title">Spatial<span>RT</span></h2>
+                <p class="deck">65,535 worlds on one GPU.</p>
+              </div>
+            </div>
             <a class="play" href="assets/films/spatialrt-parallel.mp4" aria-label="Play film · Parallel cameras, 0:41">
               <span class="play-icon" aria-hidden="true"></span>Play film <span class="runtime">0:41</span>
             </a>
