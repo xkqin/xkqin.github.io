@@ -1,3 +1,56 @@
+/* Keep the poster lightweight until the visitor picks a film. Each link also works without JS. */
+(function () {
+  var films = document.querySelector('.films');
+  if (!films) return;
+  var screen = films.querySelector('video');
+  var cover = films.querySelector('.show-film');
+  var choices = films.querySelectorAll('nav a');
+  var title = films.querySelector('.film-name');
+  var error = films.querySelector('.film-error');
+  if (!screen.canPlayType('video/mp4')) return;
+
+  function play(choice) {
+    error.hidden = true;
+    choices.forEach(function (link) { link.removeAttribute('aria-current'); });
+    choice.setAttribute('aria-current', 'true');
+    title.textContent = choice.title;
+    screen.setAttribute('aria-label', 'SpatialRT film · ' + choice.title);
+    cover.hidden = true;
+    screen.controls = true;
+    if (screen.src !== choice.href || screen.error) {
+      screen.removeAttribute('poster');
+      screen.src = choice.href;
+    } else {
+      screen.currentTime = 0;
+    }
+    var request = screen.play();
+    if (request) request.catch(function (reason) {
+      if (reason.name === 'AbortError' || screen.src !== choice.href) return;
+      error.querySelector('a').href = choice.href;
+      error.hidden = false;
+    });
+  }
+  cover.addEventListener('click', function () {
+    play(choices[0]);
+    screen.focus({preventScroll: true});
+  });
+  choices.forEach(function (link) {
+    link.addEventListener('click', function (event) {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      event.preventDefault();
+      play(link);
+    });
+  });
+  screen.controls = false;
+  cover.hidden = false;
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting && !screen.paused && !document.fullscreenElement &&
+          document.pictureInPictureElement !== screen && !screen.webkitDisplayingFullscreen) screen.pause();
+    }).observe(screen);
+  }
+})();
+
 /* Fancy edition, runtime: reveal, scroll effects, the live hero drawing, plate tilt + cursor badge, light / dark switch. */
 (function () {
   var root = document.documentElement, thumb = root.classList.contains('is-thumb');
