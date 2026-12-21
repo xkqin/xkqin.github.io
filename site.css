@@ -226,6 +226,15 @@ details[open] summary img { transform: rotate(90deg); }
 .yr, .news time { font-size: 1.13em; letter-spacing: -.02em; color: var(--muted); }
 .over, .col-h { color: var(--lime); font-size: .79em; font-weight: 550; text-transform: uppercase; letter-spacing: .13em; }
 .pubs .over { margin-bottom: .65em; }
+.pubs .over:has(.role) { display: flex; flex-wrap: wrap; align-items: center; gap: .5em 1em; }
+.pubs .role {
+  padding: .12em .48em;
+  border-radius: 2px;
+  background: var(--lime);
+  color: var(--bg);
+  font-weight: 680;
+  letter-spacing: .08em;
+}
 .authors { margin-top: .7em; color: var(--muted); }
 .authors b { color: var(--ink); font-weight: 640; }
 .credit { color: var(--muted); font-size: .85em; margin-top: .25em; }
