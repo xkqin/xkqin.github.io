@@ -237,6 +237,26 @@ details[open] summary img { transform: rotate(90deg); }
 }
 .authors { margin-top: .7em; color: var(--muted); }
 .authors b { color: var(--ink); font-weight: 640; }
+.shared-authors { position: relative; cursor: help; }
+.shared-authors sup { font-size: .75em; line-height: 0; vertical-align: .2em; }
+.shared-authors [role="tooltip"] {
+  visibility: hidden;
+  position: absolute;
+  z-index: 1;
+  bottom: 100%;
+  left: 0;
+  white-space: nowrap;
+  padding: .32em .65em;
+  font-size: .85em;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--ink);
+  background: var(--bg);
+}
+.shared-authors:focus:not(.dismissed) [role="tooltip"] { visibility: visible; }
+@media (hover: hover) {
+  .shared-authors:hover:not(.dismissed) [role="tooltip"] { visibility: visible; }
+}
 .credit { color: var(--muted); font-size: .85em; margin-top: .25em; }
 .summary { margin-top: .88em; max-width: 82ch; color: #e3e3e5; line-height: 1.56; }
 .pubs .links { margin-top: .72em; font-weight: 520; }

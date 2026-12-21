@@ -24,8 +24,8 @@
   if ((!location.hash || location.hash === '#top') && !matchMedia('(prefers-reduced-motion: reduce)').matches)
     document.documentElement.classList.add('opening');
 </script>
-<link rel="stylesheet" href="site.css?v=spatialrt-credit">
-<script src="site.js?v=cinema-flight" defer></script>
+<link rel="stylesheet" href="site.css?v=author-note">
+<script src="site.js?v=author-note" defer></script>
 </head>
 <body id="top">
 <div class="progress" aria-hidden="true"><i></i></div>
@@ -187,8 +187,7 @@
   <div>
     <p class="over">Preprint · arXiv 2612.14607 <strong class="role">Lead contributor</strong></p>
     <h3><a href="https://arxiv.org/abs/2612.14607" target="_blank" rel="noopener">SpatialRT: Over 200× Acceleration for Photorealistic Embodied Simulation</a></h3>
-    <p class="authors"><b>Xukun Qin*</b>, Pingrui Zhang*, Haotian Wang*, Xianqiang Gao, Zhongrui You, Junli Liu, Delin Qu, Jiacheng Bao, Haoran Yang, Dong Wang, Zhigang Wang, Bin Zhao</p>
-    <p class="credit">* Equal contribution</p>
+    <p class="authors"><span class="shared-authors" tabindex="0" role="group" aria-describedby="spatialrt-equal"><b>Xukun Qin</b><sup>*</sup>, Pingrui Zhang<sup>*</sup>, Haotian Wang<sup>*</sup><span id="spatialrt-equal" role="tooltip">* Equal contribution</span></span>, Xianqiang Gao, Zhongrui You, Junli Liu, Delin Qu, Jiacheng Bao, Haoran Yang, Dong Wang, Zhigang Wang, Bin Zhao</p>
     <p class="summary">I designed SpatialRT and built its core CUDA renderer, SplitSpace. It stores each scene once and renders each agent’s view independently. On one RTX 4090, SpatialRT renders up to 1.01 million RGB-D frames per second across 65,535 static environments at 80 × 80 pixels per view. It supports Unreal Engine 5, Isaac Lab, RoboLab and MuJoCo.</p>
 <p class="links">
         <a href="https://arxiv.org/abs/2612.14607" target="_blank" rel="noopener">Paper<img class="icon" src="assets/icons/arrow-up-right.svg" width="16" height="16" alt=""></a>

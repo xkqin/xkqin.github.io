@@ -31,6 +31,18 @@
   }
 })();
 
+// Allow the author note to be dismissed without moving focus or the pointer.
+for (const authors of document.querySelectorAll('.shared-authors')) {
+  for (const type of ['focus', 'pointerenter', 'pointerdown']) {
+    authors.addEventListener(type, () => authors.classList.remove('dismissed'));
+  }
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && authors.matches(':hover, :focus')) {
+      authors.classList.add('dismissed');
+    }
+  });
+}
+
 // MP4 links remain usable without the dialog. Only request a film on activation.
 (() => {
   const dialog = document.getElementById('player');
